@@ -1,6 +1,6 @@
 # SELPHY CP1500 dock and paper tunnel
 
-**Version 0.1.0 · Untested draft · December 2026**
+**Version 0.1.1 · Untested draft · December 2026**
 
 > **Untested draft.** Nothing has been printed and fitted yet. Start with the snap test slice, and please report how it fits by opening an issue.
 
@@ -17,7 +17,8 @@ It fits the CP1500 only. Other SELPHY models have different dimensions.
 | `files/SELPHY_CP1500_snap_test.stl` | 10 mm slice, about 4 g | **Print this first.** It's one snap post with a strip of floor. |
 | `files/SELPHY_CP1500_dock_tray.stl` | 155 × 192 × 62 mm | Holds the printer. Print standing on its floor, posts pointing up. |
 | `files/SELPHY_CP1500_dock_tunnel.stl` | 194 × 132 × 21 mm | Slides onto the back of the tray. Print flat. |
-| `files/SELPHY_CP1500_dock_v2.scad` | n/a | Editable OpenSCAD source with every dimension named at the top. Set `part` to `tray` or `tunnel`, render with F6 and export the STL. Not yet test-rendered. |
+| `files/SELPHY_CP1500_tunnel_end_cap.stl` | 17 × 135 × 23 mm, about 13 g | Optional. Slides over the tunnel's open end for dusty or windy shoots, with a narrow breather slot. Print standing on its end plate, open side up; no supports needed. Take it off to clear a jam. |
+| `files/SELPHY_CP1500_dock_v2.scad` | n/a | Editable OpenSCAD source with every dimension named at the top. Set `part` to `tray`, `tunnel` or `cap`, render with F6 and export the STL. Not yet test-rendered. |
 
 The STLs are checked closed and watertight. Curves and the tunnel ramp are approximated in 0.5–1 mm steps. The `.scad` file uses smooth curves.
 

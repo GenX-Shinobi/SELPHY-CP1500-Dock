@@ -3,7 +3,7 @@
 // Units mm. X: front (cassette end) to back. Y: ink-door side (0) to USB side. Z: up.
 // Heights "above table" were measured with the printer standing on its own foam feet.
 
-part = "both";   // "tray", "tunnel" or "both" (both = preview only; export each part separately)
+part = "both";   // "tray", "tunnel", "cap" or "both" (both = preview only; export each part separately)
 
 // ---- printer (measured Dec 3) ----
 body_d = 133.0;  body_w = 182.2;  body_h = 57.6;   // Canon; height includes feet
@@ -94,5 +94,27 @@ module tunnel() {
   roof_rails(xb + low_len + ramp_len, L, under_high, under_high);
 }
 
+// ---- optional tunnel end cap (0.1.1): slides over the open end for dusty or windy shoots ----
+cap_side_clr = 0.1;  cap_top_clr = 0.2;  cap_t = 1.6;  cap_plate = 2.0;  cap_over = 15.0;
+cap_slot_w = 80.0;   cap_slot_h = 2.0;   // breather slot so air can move as the sheet travels
+module end_cap() {
+  yA = ly0 - cap_side_clr;  yB = ly1 + cap_side_clr;          // floor edges
+  rA = s0 - rail_w - cap_side_clr;  rB = s1 + rail_w + cap_side_clr;   // rail and roof sides
+  zt = T + under_high + roof_t + cap_top_clr;
+  x0 = L - cap_over;  x1 = L + 0.3;                            // 0.3 gap before the end plate
+  difference() {
+    union() {
+      translate([x0, yA - cap_t, 0]) cube([x1 - x0, cap_t, zt + cap_t]);
+      translate([x0, yB, 0]) cube([x1 - x0, cap_t, zt + cap_t]);
+      translate([x0, yA, 3.2]) cube([x1 - x0, rA - yA, zt - 3.2]);
+      translate([x0, rB, 3.2]) cube([x1 - x0, yB - rB, zt - 3.2]);
+      translate([x0, yA - cap_t, zt]) cube([x1 - x0, yB - yA + 2*cap_t, cap_t]);
+      translate([x1, yA - cap_t, 0]) cube([cap_plate, yB - yA + 2*cap_t, zt + cap_t]);
+    }
+    translate([x1 - 0.1, (ly0 + ly1)/2 - cap_slot_w/2, 9.5]) cube([cap_plate + 0.2, cap_slot_w, cap_slot_h]);
+  }
+}
+
 if (part == "tray" || part == "both") tray();
 if (part == "tunnel" || part == "both") color("goldenrod") tunnel();
+if (part == "cap" || part == "both") color("gray") end_cap();

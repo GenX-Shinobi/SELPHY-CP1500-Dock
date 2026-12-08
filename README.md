@@ -1,6 +1,6 @@
 # SELPHY CP1500 dock and paper tunnel
 
-**Version 0.1.1 · Untested draft · December 2026**
+**Version 0.2.0 · Untested draft · December 2026**
 
 > **Untested draft.** Nothing has been printed and fitted yet. Start with the snap test slice, and please report how it fits by opening an issue.
 
@@ -21,6 +21,10 @@ It fits the CP1500 only. Other SELPHY models have different dimensions.
 | `files/SELPHY_CP1500_dock_v2.scad` | n/a | Editable OpenSCAD source with every dimension named at the top. Set `part` to `tray`, `tunnel` or `cap`, render with F6 and export the STL. Not yet test-rendered. |
 
 The STLs are checked closed and watertight. Curves and the tunnel ramp are approximated in 0.5–1 mm steps. The `.scad` file uses smooth curves.
+
+## Reference model of the printer
+
+The [`reference-model/`](reference-model/) folder has a measured 3D model of the CP1500 itself: the body, the feet, and markers for every door, cover, port and slot. There's also a two-page dimensioned drawing. Use it to design your own dock, case or stand without measuring the printer. See [reference-model/README.md](reference-model/README.md).
 
 ## Printing
 
@@ -55,6 +59,8 @@ All measurements are in mm, taken with the printer standing on its own feet.
 | USB side | lock slot bottom 21 up, 26 from the back; USB cover 28 from the front |
 | Top edge | rounding about 10 (estimated) |
 | Paper cassette | reaches 183 past the front when inserted |
+
+The dock files above were built from these December 3 measurements. The [reference model](reference-model/) was measured more carefully afterward, and some values differ: body 181 × 132 × 58, DC jack centre 38.5 up, lock slot 20–23 up and 23 from the back. The dock hasn't been updated to match yet; check the snap and the DC notch with the test slice.
 
 ## Designing your own part with AI
 
